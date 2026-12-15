@@ -2,6 +2,9 @@ name: Gemini website auditor
 on:
   schedule:
     - cron: '25 8 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/gemini-auditor.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,14 +29,22 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
         run: |
           python3 - <<'PY'
-          import os,json,urllib.request,subprocess
+          import os,json,urllib.request,urllib.error,subprocess
+          os.environ['GEMINI_API_KEY']=os.environ.get('GEMINI_API_KEY','').strip()
           if not os.environ.get('GEMINI_API_KEY'):
               print('Audit skipped: GEMINI_API_KEY is not configured.')
               raise SystemExit(0)
           def request(url,headers=None,data=None):
               req=urllib.request.Request(url,headers=headers or {},data=json.dumps(data).encode() if data is not None else None)
-              with urllib.request.urlopen(req,timeout=40) as r:
-                  return r.read()
+              try:
+                  with urllib.request.urlopen(req,timeout=40) as r:
+                      return r.read()
+              except urllib.error.HTTPError as e:
+                  detail=e.read().decode('utf-8',errors='replace')
+                  for secret in (os.environ.get('GEMINI_API_KEY'),os.environ.get('GH_TOKEN')):
+                      if secret: detail=detail.replace(secret,'[REDACTED]')
+                  print('HTTP',e.code,detail[:2000])
+                  raise
           base='https://api.github.com/repos/'+os.environ['REPO']
           headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'}
           issues=json.loads(request(base+'/issues?state=open&per_page=100',headers))
