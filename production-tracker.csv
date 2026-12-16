@@ -1,0 +1,14 @@
+Project ID,Stage,Task,Owner,Status,Evidence or file,Planned credits,Actual credits,Cash USD,Notes
+DEMO-001,Brief,Define audience and learning outcome,,TODO,,,,,Replace demo ID
+DEMO-001,Research,Verify each factual claim,,TODO,,,,,Record source and date
+DEMO-001,Rights,Verify commercial license and voice rights,,BLOCKED,,,,,Do not publish until verified
+DEMO-001,Script,Record and time narration,,TODO,,,,,Target 60-75 seconds
+DEMO-001,Storyboard,Plan visual beats and continuity,,TODO,,,,,
+DEMO-001,Generation,Generate approved scenes,,TODO,,70,,,Illustrative credit estimate only
+DEMO-001,Edit,Assemble captions and narration,,TODO,,,,,
+DEMO-001,QA,Measure final duration and dimensions,,TODO,,,,,
+DEMO-001,QA,Watch full export with sound and muted,,TODO,,,,,
+DEMO-001,Publish,Verify account and disclosure,,TODO,,,,,
+DEMO-001,Publish,Record live URL and check playback,,TODO,,,,,
+DEMO-001,Review,Record actual analytics after 24 hours,,TODO,,,,,Missing data is BLOCKED
+DEMO-001,Review,Record actual analytics after 7 days,,TODO,,,,,
