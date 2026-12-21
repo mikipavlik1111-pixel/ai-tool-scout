@@ -1,5 +1,5 @@
 # AI Video Creator Toolkit — Prompt & Caption Templates
-Free public edition | v1.0
+Free public edition | v1.1
 
 ## Start here
 Duplicate the worksheets for each project. Replace every bracketed field. Treat generated claims as unverified. Keep private information out of prompts. Use only assets and voices cleared for your intended use.
